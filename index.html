@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Nişan Davetiyemiz</title>
+  <title>Dilara & Emre Nişan Davetiyesi - 31.01.2027 Çizi Düğün&Davet Fevzi Çakmak, Atışalanı Cd. No:78 Teras kat, 34100 Esenler/İstanbul</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -280,13 +280,11 @@
       will-change: transform;
     }
 
-    /* PC'de 2 sayfalık açık kitap genişliği */
     body.desktop .spread {
       width: calc(var(--page-w) * 2);
       height: var(--page-h);
     }
 
-    /* Sayfa Yuvaları */
     .slot {
       position: absolute;
       top: 0;
@@ -294,7 +292,6 @@
       height: var(--page-h);
     }
 
-    /* Sol sayfa (Sadece PC'de önceki sayfayı gösterir) */
     #slot-left {
       left: 0;
       z-index: 2;
@@ -310,12 +307,10 @@
       pointer-events: none;
     }
 
-    /* Sağ alt katman (alttan çıkan yeni sayfa) */
     #slot-right-under {
       left: 0;
       z-index: 3;
     }
-    /* Sağ üst katman (aktif sayfa — kıvrılırken kırpılır) */
     #slot-right-front {
       left: 0;
       z-index: 4;
@@ -332,7 +327,6 @@
       box-shadow: 12px 16px 42px rgba(48, 36, 22, 0.22);
     }
 
-    /* Kıvrılan Kâğıt Parçası (Köşeden dönen gerçekçi kat) */
     #flap-wrap {
       position: absolute;
       top: 0;
@@ -352,14 +346,12 @@
       overflow: hidden;
     }
 
-    /* PC'de katlanan kâğıdın arkası dönünce düz okunacak şekilde ön-aynalanır */
     #flap-content {
       position: absolute;
       inset: 0;
       transform: scaleX(-1);
     }
 
-    /* Mobilde kıvrılan sayfanın arka yüzü doğal krem kâğıt görünür */
     body:not(.desktop) #flap-content {
       display: none;
     }
@@ -370,14 +362,10 @@
       pointer-events: none;
     }
     body.desktop #flap-paper {
-      /* PC'de kıvrılırken çok hafif kâğıt dokusu verir, sola oturunca tamamen şeffaflaşır */
       opacity: var(--paper-tint, 0);
     }
 
-    /* PC'de orta cilt çizgisi (sayfa ayrım hissi) */
-    .spine-left {
-      display: none;
-    }
+    .spine-left { display: none; }
     body.desktop .spine-left {
       display: block;
       position: absolute;
@@ -389,9 +377,7 @@
       pointer-events: none;
       z-index: 6;
     }
-    .spine-right {
-      display: none;
-    }
+    .spine-right { display: none; }
     body.desktop .spine-right {
       display: block;
       position: absolute;
@@ -500,39 +486,6 @@
       margin-top: 4px;
     }
 
-    .timeline {
-      width: 100%;
-      max-width: 235px;
-      margin-top: 18px;
-      text-align: left;
-      border-left: 1px solid var(--line);
-      padding-left: 16px;
-      display: grid;
-      gap: 16px;
-    }
-    .t-item { position: relative; }
-    .t-item::before {
-      content: "";
-      position: absolute;
-      left: -21px;
-      top: 5px;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--gold);
-    }
-    .t-time {
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      color: var(--gold-dark);
-      font-weight: 500;
-    }
-    .t-title {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 1.15rem;
-      font-weight: 600;
-    }
-
     .btn {
       display: inline-block;
       margin-top: 22px;
@@ -603,7 +556,7 @@
           <div class="env-flap-front"></div>
           <div class="env-flap-back"></div>
         </div>
-        <button class="wax-seal" type="button" aria-label="Mührü Aç">G & D</button>
+        <button class="wax-seal" type="button" aria-label="Mührü Aç">D & E</button>
       </div>
     </div>
 
@@ -613,13 +566,9 @@
   <!-- 2. DAVETİYE SAHNESİ -->
   <div class="viewport" id="viewport">
     <div class="spread" id="spread">
-      <!-- PC'de açık duran önceki sayfa -->
       <div class="slot empty" id="slot-left"></div>
-      <!-- Alttan çıkan sayfa -->
       <div class="slot" id="slot-right-under"></div>
-      <!-- Aktif (kıvrılan) ön sayfa -->
       <div class="slot" id="slot-right-front"></div>
-      <!-- Köşeden kıvrılan kâğıt katmanı -->
       <div id="flap-wrap">
         <div id="flap">
           <div id="flap-content"></div>
@@ -627,7 +576,7 @@
         </div>
       </div>
 
-      <!-- SAĞ ALTTAN SOL ÜSTE OVAL OK (Son sayfada kaybolur, üzerinden çekilebilir) -->
+      <!-- SAĞ ALTTAN SOL ÜSTE OVAL OK (3. sayfada kaybolur) -->
       <div id="turn-cue" aria-label="Sonraki Sayfa İçin Çekin">
         <svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M 58 58 Q 50 30, 18 16" stroke="#8f6d34" stroke-width="2.4" stroke-linecap="round" />
@@ -642,22 +591,22 @@
     <div class="page-card">
       <div class="eyebrow">Nişan Töreni</div>
       <div class="names">
-        Gelin Adı
+        Dilara
         <span class="amp">&</span>
-        Damat Adı
+        Emre
       </div>
       <p class="sub">
         Birlikte çıktığımız bu güzel yolda, mutluluğumuzu siz değerli sevdiklerimizle paylaşmaktan onur duyarız.
       </p>
-      <div class="date-pill">14 HAZİRAN 2027 · 19:30</div>
+      <div class="date-pill">31 OCAK 2027 · 13:00 - 16:30</div>
     </div>
   </template>
 
   <template id="tpl-1">
     <div class="page-card">
       <div class="eyebrow">Geri Sayım</div>
-      <h2>Büyük Güne Kalan Süre</h2>
-      <p class="sub">14 Haziran 2027 Pazartesi, saat 19:30'da sizleri aramızda görmekten mutluluk duyarız.</p>
+      <h2>Nişan Gününe Kalan Süre</h2>
+      <p class="sub">31 OCAK 2027 Pazar, saat 13:00'da sizleri aramızda görmekten mutluluk duyarız.</p>
       <div class="countdown">
         <div class="cd-box"><div class="cd-num" data-cd="d">00</div><div class="cd-lbl">Gün</div></div>
         <div class="cd-box"><div class="cd-num" data-cd="h">00</div><div class="cd-lbl">Saat</div></div>
@@ -667,33 +616,15 @@
     </div>
   </template>
 
-  <template id="tpl-2">
+ <template id="tpl-2">
     <div class="page-card">
-      <div class="eyebrow">Akış</div>
-      <h2>Tören Programı</h2>
-      <div class="timeline">
-        <div class="t-item">
-          <div class="t-time">19:30</div>
-          <div class="t-title">Karşılama & Kokteyl</div>
-        </div>
-        <div class="t-item">
-          <div class="t-time">20:15</div>
-          <div class="t-title">Yüzüklerin Takılması</div>
-        </div>
-        <div class="t-item">
-          <div class="t-time">21:00</div>
-          <div class="t-title">Pasta Kesimi & Eğlence</div>
-        </div>
-      </div>
-    </div>
-  </template>
-
-  <template id="tpl-3">
-    <div class="page-card">
-      <div class="eyebrow">Mekan & Konum</div>
-      <h2>Salon Adı</h2>
-      <p class="sub">Mahalle / Cadde, No: 12<br />Başakşehir / İstanbul</p>
-      <a class="btn" href="https://maps.google.com/?q=Istanbul" target="_blank" rel="noopener">
+      <div class="eyebrow">Mekan &amp; Konum</div>
+      <h2>Çizi Düğün &amp; Davet</h2>
+      <p class="sub">
+        Fevzi Çakmak, Atışalanı Cd. No:78<br />
+        Teras Kat, 34100 Esenler / İstanbul
+      </p>
+      <a class="btn" href="https://share.google/6XdYCYEZh9SEfsgQT" target="_blank" rel="noopener">
         Google Haritalar'da Aç
       </a>
     </div>
@@ -701,7 +632,7 @@
 
   <script>
     const TARGET_DATE = new Date("2027-06-14T19:30:00+03:00").getTime();
-    const PAGE_COUNT = 4;
+    const PAGE_COUNT = 3;
 
     const intro = document.getElementById("intro-overlay");
     const envelopeTrigger = document.getElementById("envelope-trigger");
@@ -725,7 +656,6 @@
     let turning = null;    // { dir: 'next'|'prev', pageIdx: number, t: 0..1 }
     let rafId = null;
 
-    /* --- SAYFA İÇERİĞİ OLUŞTURUCU --- */
     function renderPageInto(container, idx, spineSide = null) {
       container.innerHTML = "";
       if (idx < 0 || idx >= PAGE_COUNT) return;
@@ -743,7 +673,6 @@
       tick();
     }
 
-    /* --- RESPONSIVE ÖLÇÜ & PC ORTALAMA --- */
     function updateLayout() {
       const vw = window.innerWidth;
       const vh = window.innerHeight;
@@ -751,12 +680,10 @@
       document.body.classList.toggle("desktop", isDesktop);
 
       if (isDesktop) {
-        // PC'de davetiyenin orijinal dikey oranını koruyup iki sayfa tam ortalı sığdırır
         pageH = Math.min(vh * 0.92, 820);
         pageW = Math.min(vw * 0.44, pageH * 0.67);
         pageH = Math.min(pageH, pageW / 0.62);
       } else {
-        // Mobilde kenardan kenara tam ekran
         pageW = vw;
         pageH = vh;
       }
@@ -773,7 +700,6 @@
 
     function applyIdleSpreadPosition() {
       if (isDesktop) {
-        // İlk sayfadayken tek sayfa tam ortada, sayfa açılınca iki sayfa birlikte tam ortada
         const shift = current === 0 ? -pageW / 2 : 0;
         spread.style.transform = `translateX(${shift}px)`;
       } else {
@@ -781,7 +707,6 @@
       }
     }
 
-    /* --- DURAGAN (IDLE) GÖRÜNÜM --- */
     function renderIdle() {
       turning = null;
       flapWrap.style.display = "none";
@@ -809,7 +734,6 @@
       turnCue.classList.toggle("visible", show);
     }
 
-    /* --- GERÇEKÇİ SAĞ ALT KÖŞE KIVRILMA MATEMATİĞİ --- */
     function clipHalfPlane(poly, nx, ny, k, keepPositive) {
       const out = [];
       for (let i = 0; i < poly.length; i++) {
@@ -848,7 +772,6 @@
         t: dir === "next" ? 0 : 1
       };
 
-      // Sol alt katman (PC'de açılan sayfanın altında duran sayfa)
       if (isDesktop && underLeftIdx >= 0) {
         slotLeft.classList.remove("empty");
         renderPageInto(slotLeft, underLeftIdx, "left");
@@ -857,10 +780,7 @@
         slotLeft.innerHTML = "";
       }
 
-      // Sağ alt katman (kıvrılan sayfanın altından görünen sayfa)
       renderPageInto(slotRightUnder, underRightIdx, isDesktop ? "right" : null);
-
-      // Kıvrılan sayfanın ön yüzü ve katlanan arka yüzü
       renderPageInto(slotRightFront, pageIdx, isDesktop && pageIdx > 0 ? "right" : null);
       renderPageInto(flapContent, pageIdx, "left");
 
@@ -874,7 +794,6 @@
       if (!turning) return;
       turning.t = t;
 
-      // PC'de ilk sayfa açılırken veya kapanırken kitabı akıcı ortala
       if (isDesktop) {
         if (turning.pageIdx === 0) {
           const shift = (-pageW / 2) * (1 - t);
@@ -895,12 +814,10 @@
       const W = pageW;
       const H = pageH;
 
-      // Sağ alt köşe (W, H) → sol üste doğru kavisli kalkıp sola (-W, H) yerleşir
       const px = W * (1 - 2 * t);
       const lift = Math.min(W, H) * 0.44 * Math.sin(Math.PI * t) * (1 - 0.25 * t);
       const py = H - lift;
 
-      // Katlama ekseni: (W, H) ile (px, py) orta dikmesi
       const vx = W - px;
       const vy = H - py;
       const len = Math.hypot(vx, vy) || 1;
@@ -914,7 +831,6 @@
       const flatPoly = clipHalfPlane(rect, nx, ny, k, false);
       const curlPoly = clipHalfPlane(rect, nx, ny, k, true);
 
-      // Ön yüzün kalan düz kısmı
       if (t >= 0.999 || flatPoly.length < 3) {
         slotRightFront.style.visibility = "hidden";
       } else {
@@ -924,7 +840,6 @@
         slotRightFront.style.webkitClipPath = flatCSS;
       }
 
-      // Kıvrılan kâğıdın yansıma matrisi
       const a = 1 - 2 * nx * nx;
       const b = -2 * nx * ny;
       const c = -2 * nx * ny;
@@ -938,14 +853,12 @@
       flap.style.webkitClipPath = curlCSS;
       flap.style.transform = `matrix(${a.toFixed(5)}, ${b.toFixed(5)}, ${c.toFixed(5)}, ${d.toFixed(5)}, ${tx.toFixed(2)}, ${ty.toFixed(2)})`;
 
-      // Sadece kıvrılan kâğıdın kendi yumuşak gölgesi (sayfayı karartmaz)
       const arc = Math.sin(Math.PI * t);
       const shadowAlpha = (arc * 0.22).toFixed(3);
       flapWrap.style.filter = arc > 0.01
         ? `drop-shadow(${(-6 * arc).toFixed(1)}px ${(8 * arc).toFixed(1)}px ${(14 * arc).toFixed(1)}px rgba(48, 36, 22, ${shadowAlpha}))`
         : "none";
 
-      // PC'de kâğıt katlanırken hafif doku, sola düz oturunca sıfır
       flapPaper.style.setProperty("--paper-tint", (arc * 0.22).toFixed(3));
     }
 
@@ -960,7 +873,6 @@
 
       function frame(now) {
         const elapsed = Math.min(1, (now - startTime) / duration);
-        // Yumuşak ease-out-cubic
         const ease = 1 - Math.pow(1 - elapsed, 3);
         applyCurl(startT + delta * ease);
 
@@ -985,7 +897,6 @@
       if (prepareTurn("prev")) animateCurlTo(0, "prev");
     }
 
-    /* --- 1. ZARF AÇILIŞ ANİMASYONU --- */
     function openEnvelope() {
       if (isOpened) return;
       isOpened = true;
@@ -1008,12 +919,11 @@
       if (e.key === "Enter" || e.key === " ") openEnvelope();
     });
 
-    /* --- 2. PARMAK / MOUSE İLE NEREDEN ÇEKERSEN ÇEK SAĞ ALTTAN KIVRILMA --- */
     let drag = null;
 
     spread.addEventListener("pointerdown", (e) => {
       if (!isOpened) return;
-      if (e.target.closest("a")) return; // Harita linki tıklanabilsin
+      if (e.target.closest("a")) return;
       cancelAnimationFrame(rafId);
 
       drag = {
@@ -1039,9 +949,7 @@
       if (!drag.started) {
         if (dist < 8) return;
 
-        // Sola veya sağ alttan sol üste çekme → İleri
         const isForwardDrag = dx < -4 || (drag.fromCue && (dx < -1 || dy < -4));
-        // Sağa çekme → Geri
         const isBackwardDrag = dx > 6 && Math.abs(dx) > Math.abs(dy) * 0.7;
 
         if (isForwardDrag && current < PAGE_COUNT - 1) {
@@ -1058,7 +966,6 @@
       if (!drag.started || !turning) return;
 
       if (drag.dir === "next") {
-        // Hem yatay sola hem çapraz sol üste çekişe duyarlı
         const pull = Math.max(-dx, (-dx * 0.78 + Math.max(0, -dy) * 0.55));
         const t = Math.max(0.01, Math.min(0.99, pull / (pageW * 0.82)));
         applyCurl(t);
@@ -1074,7 +981,6 @@
       const d = drag;
       drag = null;
 
-      // Sürüklemeden tıklama yapıldıysa:
       if (!d.started) {
         if (!d.moved) {
           if (d.fromCue) goNext();
@@ -1115,7 +1021,6 @@
 
     window.addEventListener("resize", updateLayout);
 
-    /* --- 3. CANLI GERİ SAYIM --- */
     function tick() {
       const diff = Math.max(0, TARGET_DATE - Date.now());
       const vals = {
