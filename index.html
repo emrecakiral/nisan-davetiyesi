@@ -19,6 +19,8 @@
       --env-front: #efe7d9;
       --env-side: #e7ddcc;
       --env-inside: #d9ccb6;
+      --page-w: 100vw;
+      --page-h: 100dvh;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -47,12 +49,12 @@
       gap: 28px;
       padding: 20px;
       background: radial-gradient(circle at 50% 35%, #f5efe5 0%, #dfd5c5 100%);
-      transition: opacity 0.75s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     #intro-overlay.fade-out {
       opacity: 0;
-      transform: scale(1.06);
+      transform: scale(1.05);
       pointer-events: none;
     }
 
@@ -123,7 +125,7 @@
       padding: 18px 14px 18px 24%;
       text-align: center;
       transform: translateY(0) scale(0.96);
-      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.48s, box-shadow 0.8s ease 0.48s;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.45s, box-shadow 0.8s ease 0.45s;
     }
     .env-card span {
       font-family: "Great Vibes", cursive;
@@ -177,7 +179,7 @@
       transform-origin: top center;
       transform-style: preserve-3d;
       -webkit-transform-style: preserve-3d;
-      transition: transform 0.72s cubic-bezier(0.55, 0.06, 0.35, 1) 0.18s;
+      transition: transform 0.7s cubic-bezier(0.55, 0.06, 0.35, 1) 0.16s;
     }
     .env-flap-front,
     .env-flap-back {
@@ -223,7 +225,7 @@
         inset 0 2px 4px rgba(255, 248, 228, 0.65),
         inset 0 -3px 8px rgba(64, 44, 14, 0.45);
       animation: sealBreath 2.6s ease-in-out infinite;
-      transition: transform 0.32s ease, opacity 0.32s ease;
+      transition: transform 0.3s ease, opacity 0.3s ease;
     }
     .wax-seal::before {
       content: "";
@@ -253,81 +255,162 @@
     }
 
     /* =========================================
-       2. TAM EKRAN 3D KİTAP SAHNESİ
+       2. KİTAP SAHNESİ (MOBİL TAM EKRAN / PC ORTALI AÇIK KİTAP)
        ========================================= */
     .viewport {
       position: fixed;
       inset: 0;
       overflow: hidden;
-      display: grid;
-      place-items: center;
-      padding: 0;
-    }
-
-    .stage {
-      width: 100%;
-      height: 100%;
-      display: grid;
-      place-items: center;
-      perspective: 2200px;
-      perspective-origin: 50% 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       opacity: 0;
-      transform: scale(0.95);
-      transition: opacity 0.8s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.75s ease;
     }
-    .stage.visible {
+    .viewport.visible {
       opacity: 1;
-      transform: scale(1);
     }
 
-    .book {
+    .spread {
       position: relative;
-      width: 100%;
-      height: 100vh;
-      height: 100dvh;
-      transform-style: preserve-3d;
-      -webkit-transform-style: preserve-3d;
+      width: var(--page-w);
+      height: var(--page-h);
       touch-action: none;
       user-select: none;
-    }
-
-    /* PC'de dikey görseli yatayda bozmamak için tam yükseklikte ortalar */
-    @media (min-width: 640px) {
-      .book {
-        width: min(460px, 100vw);
-        box-shadow: 0 0 60px rgba(48, 36, 22, 0.22);
-      }
-    }
-
-    .sheet {
-      position: absolute;
-      inset: 0;
-      border-radius: 0;
-      transform-style: preserve-3d;
-      -webkit-transform-style: preserve-3d;
-      transform-origin: left center;
-      transform: rotateY(0deg);
-      transition: transform 0.9s cubic-bezier(0.645, 0.045, 0.355, 1);
       will-change: transform;
     }
-    .sheet.dragging {
-      transition: none !important;
+
+    /* PC'de 2 sayfalık açık kitap genişliği */
+    body.desktop .spread {
+      width: calc(var(--page-w) * 2);
+      height: var(--page-h);
     }
-    .sheet.flipped {
-      transform: rotateY(-180deg);
+
+    /* Sayfa Yuvaları */
+    .slot {
+      position: absolute;
+      top: 0;
+      width: var(--page-w);
+      height: var(--page-h);
+    }
+
+    /* Sol sayfa (Sadece PC'de önceki sayfayı gösterir) */
+    #slot-left {
+      left: 0;
+      z-index: 2;
+      display: none;
+      cursor: pointer;
+    }
+    body.desktop #slot-left {
+      display: block;
+      box-shadow: -12px 16px 42px rgba(48, 36, 22, 0.22);
+    }
+    #slot-left.empty {
+      opacity: 0;
       pointer-events: none;
     }
 
-    .face {
-      position: absolute;
-      inset: 0;
-      border-radius: 0;
-      overflow: hidden;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
+    /* Sağ alt katman (alttan çıkan yeni sayfa) */
+    #slot-right-under {
+      left: 0;
+      z-index: 3;
+    }
+    /* Sağ üst katman (aktif sayfa — kıvrılırken kırpılır) */
+    #slot-right-front {
+      left: 0;
+      z-index: 4;
+      will-change: clip-path;
     }
 
-    .face.front {
+    body.desktop #slot-right-under,
+    body.desktop #slot-right-front,
+    body.desktop #flap-wrap {
+      left: var(--page-w);
+    }
+
+    body.desktop #slot-right-under {
+      box-shadow: 12px 16px 42px rgba(48, 36, 22, 0.22);
+    }
+
+    /* Kıvrılan Kâğıt Parçası (Köşeden dönen gerçekçi kat) */
+    #flap-wrap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: var(--page-w);
+      height: var(--page-h);
+      z-index: 20;
+      pointer-events: none;
+      display: none;
+    }
+
+    #flap {
+      position: absolute;
+      inset: 0;
+      transform-origin: 0 0;
+      will-change: transform, clip-path;
+      overflow: hidden;
+    }
+
+    /* PC'de katlanan kâğıdın arkası dönünce düz okunacak şekilde ön-aynalanır */
+    #flap-content {
+      position: absolute;
+      inset: 0;
+      transform: scaleX(-1);
+    }
+
+    /* Mobilde kıvrılan sayfanın arka yüzü doğal krem kâğıt görünür */
+    body:not(.desktop) #flap-content {
+      display: none;
+    }
+    #flap-paper {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #f8f3e9 0%, #ebe1cf 55%, #e2d5bf 100%);
+      pointer-events: none;
+    }
+    body.desktop #flap-paper {
+      /* PC'de kıvrılırken çok hafif kâğıt dokusu verir, sola oturunca tamamen şeffaflaşır */
+      opacity: var(--paper-tint, 0);
+    }
+
+    /* PC'de orta cilt çizgisi (sayfa ayrım hissi) */
+    .spine-left {
+      display: none;
+    }
+    body.desktop .spine-left {
+      display: block;
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 22px;
+      background: linear-gradient(270deg, rgba(56, 42, 24, 0.14) 0%, rgba(56, 42, 24, 0.03) 55%, transparent 100%);
+      pointer-events: none;
+      z-index: 6;
+    }
+    .spine-right {
+      display: none;
+    }
+    body.desktop .spine-right {
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 22px;
+      background: linear-gradient(90deg, rgba(56, 42, 24, 0.14) 0%, rgba(56, 42, 24, 0.03) 55%, transparent 100%);
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    /* =========================================
+       3. SAYFA TASARIMI (SADECE bg.jpeg)
+       ========================================= */
+    .page-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
       background: url("bg.jpeg") center center / 100% 100% no-repeat, #f6f0e4;
       display: flex;
       flex-direction: column;
@@ -335,159 +418,8 @@
       align-items: center;
       text-align: center;
       padding: 12% 9% 12% 23%;
+      overflow: hidden;
     }
-
-    .face.back {
-      transform: rotateY(180deg);
-      background:
-        linear-gradient(270deg, rgba(64, 48, 28, 0.16) 0%, rgba(255, 252, 245, 0.15) 14%, transparent 45%),
-        linear-gradient(145deg, #f3ecdf 0%, #e6dcc9 100%);
-      box-shadow: inset 12px 0 28px rgba(56, 42, 24, 0.08);
-    }
-
-    .spine-crease {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      width: 24px;
-      background: linear-gradient(90deg, rgba(52, 38, 22, 0.18) 0%, rgba(52, 38, 22, 0.05) 45%, transparent 100%);
-      pointer-events: none;
-      z-index: 3;
-    }
-
-    .under-shade {
-      position: absolute;
-      inset: 0;
-      background: rgba(42, 31, 18, 0.24);
-      opacity: 0;
-      pointer-events: none;
-      z-index: 4;
-      transition: opacity 0.85s ease;
-    }
-    .sheet.underneath .under-shade { opacity: 1; }
-
-    .fold-light {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        90deg,
-        rgba(38, 28, 16, 0.22) 0%,
-        rgba(255, 250, 240, 0.32) 38%,
-        rgba(38, 28, 16, 0.16) 100%
-      );
-      opacity: var(--fold, 0);
-      pointer-events: none;
-      z-index: 5;
-      transition: opacity 0.45s ease;
-    }
-    .sheet.turning .fold-light {
-      animation: foldSweep 0.9s ease-in-out;
-    }
-    @keyframes foldSweep {
-      0% { opacity: 0; }
-      45% { opacity: 0.9; }
-      100% { opacity: 0; }
-    }
-
-    /* Sağ alt hafif kıvrık sayfa köşesi (son sayfada yok) */
-    .corner-fold {
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      width: 48px;
-      height: 48px;
-      z-index: 6;
-      pointer-events: none;
-      background: linear-gradient(
-        135deg,
-        transparent 50%,
-        rgba(169, 134, 72, 0.18) 51%,
-        rgba(255, 251, 242, 0.9) 56%,
-        rgba(218, 204, 180, 0.94) 100%
-      );
-      border-top-left-radius: 10px;
-      box-shadow: -3px -3px 10px rgba(56, 42, 24, 0.12);
-    }
-
-    /* =========================================
-       3. SAĞ ALT OVAL KIVRIMLI OK İPUCU
-       ========================================= */
-    .ui-layer {
-      position: fixed;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      height: 100vh;
-      height: 100dvh;
-      pointer-events: none;
-      z-index: 60;
-    }
-    @media (min-width: 640px) {
-      .ui-layer {
-        width: min(460px, 100vw);
-      }
-    }
-
-    .turn-cue {
-      position: absolute;
-      right: 16px;
-      bottom: 18px;
-      width: 68px;
-      height: 68px;
-      border: none;
-      background: transparent;
-      cursor: pointer;
-      pointer-events: none;
-      opacity: 0;
-      transform: scale(0.85);
-      transition: opacity 0.45s ease, transform 0.45s ease;
-      display: grid;
-      place-items: center;
-    }
-    .turn-cue.visible {
-      opacity: 1;
-      transform: scale(1);
-      pointer-events: auto;
-    }
-    .turn-cue svg {
-      width: 100%;
-      height: 100%;
-      filter: drop-shadow(0 2px 6px rgba(52, 42, 33, 0.22));
-      animation: ovalNudge 2.4s ease-in-out infinite;
-    }
-
-    @keyframes ovalNudge {
-      0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 0.85; }
-      50% { transform: translate(-4px, -4px) rotate(-4deg); opacity: 1; }
-    }
-
-    /* =========================================
-       4. İÇERİK TİPOGRAFİSİ
-       ========================================= */
-    .content {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .sheet.active-page .reveal {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .sheet.active-page .d1 { transition-delay: 0.12s; }
-    .sheet.active-page .d2 { transition-delay: 0.24s; }
-    .sheet.active-page .d3 { transition-delay: 0.36s; }
-    .sheet.active-page .d4 { transition-delay: 0.48s; }
 
     .eyebrow {
       font-size: 0.68rem;
@@ -500,7 +432,7 @@
 
     .names {
       font-family: "Great Vibes", cursive;
-      font-size: clamp(2.45rem, 9.5vw, 3.35rem);
+      font-size: clamp(2.4rem, 7vw, 3.35rem);
       color: var(--ink);
       line-height: 1.15;
     }
@@ -515,7 +447,7 @@
 
     h2 {
       font-family: "Cormorant Garamond", serif;
-      font-size: clamp(1.7rem, 5.8vw, 2.2rem);
+      font-size: clamp(1.65rem, 4.5vw, 2.15rem);
       font-weight: 600;
       color: var(--ink);
       margin-bottom: 8px;
@@ -525,7 +457,7 @@
       font-size: 0.86rem;
       line-height: 1.72;
       color: var(--muted);
-      max-width: 270px;
+      max-width: 265px;
       margin-top: 10px;
     }
 
@@ -535,7 +467,7 @@
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
       font-family: "Cormorant Garamond", serif;
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       letter-spacing: 0.08em;
       color: var(--ink);
     }
@@ -545,7 +477,7 @@
       grid-template-columns: repeat(4, 1fr);
       gap: 7px;
       width: 100%;
-      max-width: 280px;
+      max-width: 275px;
       margin-top: 22px;
     }
     .cd-box {
@@ -556,12 +488,12 @@
     }
     .cd-num {
       font-family: "Cormorant Garamond", serif;
-      font-size: 1.65rem;
+      font-size: 1.6rem;
       font-weight: 600;
       line-height: 1;
     }
     .cd-lbl {
-      font-size: 0.58rem;
+      font-size: 0.56rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--muted);
@@ -570,7 +502,7 @@
 
     .timeline {
       width: 100%;
-      max-width: 240px;
+      max-width: 235px;
       margin-top: 18px;
       text-align: left;
       border-left: 1px solid var(--line);
@@ -614,6 +546,40 @@
       text-transform: uppercase;
       box-shadow: 0 10px 22px rgba(51, 42, 34, 0.22);
     }
+
+    /* =========================================
+       4. SAĞ ALT OVAL TEK YÖNLÜ OK (SAĞ ALTTAN SOL ÜSTE)
+       ========================================= */
+    #turn-cue {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      z-index: 30;
+      width: 72px;
+      height: 72px;
+      display: grid;
+      place-items: center;
+      cursor: grab;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    #turn-cue.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #turn-cue svg {
+      width: 62px;
+      height: 62px;
+      overflow: visible;
+      filter: drop-shadow(0 2px 5px rgba(56, 42, 24, 0.22));
+      animation: cornerPullHint 2.2s ease-in-out infinite;
+    }
+
+    @keyframes cornerPullHint {
+      0%, 100% { transform: translate(0, 0); opacity: 0.85; }
+      50% { transform: translate(-5px, -5px); opacity: 1; }
+    }
   </style>
 </head>
 <body>
@@ -644,134 +610,380 @@
     <div class="intro-hint">Açmak İçin Mühre Dokunun</div>
   </div>
 
-  <!-- 2. TAM EKRAN DAVETİYE KİTABI -->
-  <div class="viewport">
-    <div class="stage" id="stage">
-      <div class="book" id="book">
+  <!-- 2. DAVETİYE SAHNESİ -->
+  <div class="viewport" id="viewport">
+    <div class="spread" id="spread">
+      <!-- PC'de açık duran önceki sayfa -->
+      <div class="slot empty" id="slot-left"></div>
+      <!-- Alttan çıkan sayfa -->
+      <div class="slot" id="slot-right-under"></div>
+      <!-- Aktif (kıvrılan) ön sayfa -->
+      <div class="slot" id="slot-right-front"></div>
+      <!-- Köşeden kıvrılan kâğıt katmanı -->
+      <div id="flap-wrap">
+        <div id="flap">
+          <div id="flap-content"></div>
+          <div id="flap-paper"></div>
+        </div>
+      </div>
 
-        <!-- SAYFA 1: KARŞILAMA -->
-        <article class="sheet" data-index="0">
-          <div class="face front">
-            <div class="spine-crease"></div>
-            <div class="under-shade"></div>
-            <div class="fold-light"></div>
-            <div class="content">
-              <div class="eyebrow reveal d1">Nişan Töreni</div>
-              <div class="names reveal d2">
-                Gelin Adı
-                <span class="amp">&</span>
-                Damat Adı
-              </div>
-              <p class="sub reveal d3">
-                Birlikte çıktığımız bu güzel yolda, mutluluğumuzu siz değerli sevdiklerimizle paylaşmaktan onur duyarız.
-              </p>
-              <div class="date-pill reveal d4">14 HAZİRAN 2027 · 19:30</div>
-            </div>
-            <div class="corner-fold"></div>
-          </div>
-          <div class="face back"></div>
-        </article>
-
-        <!-- SAYFA 2: GERİ SAYIM -->
-        <article class="sheet" data-index="1">
-          <div class="face front">
-            <div class="spine-crease"></div>
-            <div class="under-shade"></div>
-            <div class="fold-light"></div>
-            <div class="content">
-              <div class="eyebrow reveal d1">Geri Sayım</div>
-              <h2 class="reveal d2">Büyük Güne Kalan Süre</h2>
-              <p class="sub reveal d3">14 Haziran 2027 Pazartesi, saat 19:30'da sizleri aramızda görmekten mutluluk duyarız.</p>
-              <div class="countdown reveal d4">
-                <div class="cd-box"><div class="cd-num" id="d">00</div><div class="cd-lbl">Gün</div></div>
-                <div class="cd-box"><div class="cd-num" id="h">00</div><div class="cd-lbl">Saat</div></div>
-                <div class="cd-box"><div class="cd-num" id="m">00</div><div class="cd-lbl">Dakika</div></div>
-                <div class="cd-box"><div class="cd-num" id="s">00</div><div class="cd-lbl">Saniye</div></div>
-              </div>
-            </div>
-            <div class="corner-fold"></div>
-          </div>
-          <div class="face back"></div>
-        </article>
-
-        <!-- SAYFA 3: PROGRAM -->
-        <article class="sheet" data-index="2">
-          <div class="face front">
-            <div class="spine-crease"></div>
-            <div class="under-shade"></div>
-            <div class="fold-light"></div>
-            <div class="content">
-              <div class="eyebrow reveal d1">Akış</div>
-              <h2 class="reveal d2">Tören Programı</h2>
-              <div class="timeline reveal d3">
-                <div class="t-item">
-                  <div class="t-time">19:30</div>
-                  <div class="t-title">Karşılama & Kokteyl</div>
-                </div>
-                <div class="t-item">
-                  <div class="t-time">20:15</div>
-                  <div class="t-title">Yüzüklerin Takılması</div>
-                </div>
-                <div class="t-item">
-                  <div class="t-time">21:00</div>
-                  <div class="t-title">Pasta Kesimi & Eğlence</div>
-                </div>
-              </div>
-            </div>
-            <div class="corner-fold"></div>
-          </div>
-          <div class="face back"></div>
-        </article>
-
-        <!-- SAYFA 4: KONUM (Son Sayfa) -->
-        <article class="sheet" data-index="3">
-          <div class="face front">
-            <div class="spine-crease"></div>
-            <div class="under-shade"></div>
-            <div class="fold-light"></div>
-            <div class="content">
-              <div class="eyebrow reveal d1">Mekan & Konum</div>
-              <h2 class="reveal d2">Salon Adı</h2>
-              <p class="sub reveal d3">Mahalle / Cadde, No: 12<br />Başakşehir / İstanbul</p>
-              <a class="btn reveal d4" href="https://maps.google.com/?q=Istanbul" target="_blank" rel="noopener">
-                Google Haritalar'da Aç
-              </a>
-            </div>
-          </div>
-          <div class="face back"></div>
-        </article>
-
+      <!-- SAĞ ALTTAN SOL ÜSTE OVAL OK (Son sayfada kaybolur, üzerinden çekilebilir) -->
+      <div id="turn-cue" aria-label="Sonraki Sayfa İçin Çekin">
+        <svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 58 58 Q 50 30, 18 16" stroke="#8f6d34" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M 29 13 L 17 16 L 24 26" stroke="#8f6d34" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
       </div>
     </div>
   </div>
 
-  <!-- SAĞ ALT OVAL SAYFA ÇEVİRME OKU (Son sayfada kaybolur) -->
-  <div class="ui-layer">
-    <button class="turn-cue" id="turn-cue" type="button" aria-label="Sayfayı Çevir">
-      <svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Köşeyi takip eden oval çift yönlü ok -->
-        <path d="M 14 54 C 34 56, 56 36, 54 14" stroke="#8f6d34" stroke-width="2.2" stroke-linecap="round" />
-        <!-- Sola (ileri çekme) ok ucu -->
-        <path d="M 22 47 L 13 54 L 22 60" stroke="#8f6d34" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-        <!-- Yukarı/sağa (köşeden geri çekme) ok ucu -->
-        <path d="M 47 22 L 54 13 L 60 22" stroke="#8f6d34" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-    </button>
-  </div>
+  <!-- SAYFA ŞABLONLARI (İsim, tarih ve mekanı buradan düzenle) -->
+  <template id="tpl-0">
+    <div class="page-card">
+      <div class="eyebrow">Nişan Töreni</div>
+      <div class="names">
+        Gelin Adı
+        <span class="amp">&</span>
+        Damat Adı
+      </div>
+      <p class="sub">
+        Birlikte çıktığımız bu güzel yolda, mutluluğumuzu siz değerli sevdiklerimizle paylaşmaktan onur duyarız.
+      </p>
+      <div class="date-pill">14 HAZİRAN 2027 · 19:30</div>
+    </div>
+  </template>
+
+  <template id="tpl-1">
+    <div class="page-card">
+      <div class="eyebrow">Geri Sayım</div>
+      <h2>Büyük Güne Kalan Süre</h2>
+      <p class="sub">14 Haziran 2027 Pazartesi, saat 19:30'da sizleri aramızda görmekten mutluluk duyarız.</p>
+      <div class="countdown">
+        <div class="cd-box"><div class="cd-num" data-cd="d">00</div><div class="cd-lbl">Gün</div></div>
+        <div class="cd-box"><div class="cd-num" data-cd="h">00</div><div class="cd-lbl">Saat</div></div>
+        <div class="cd-box"><div class="cd-num" data-cd="m">00</div><div class="cd-lbl">Dakika</div></div>
+        <div class="cd-box"><div class="cd-num" data-cd="s">00</div><div class="cd-lbl">Saniye</div></div>
+      </div>
+    </div>
+  </template>
+
+  <template id="tpl-2">
+    <div class="page-card">
+      <div class="eyebrow">Akış</div>
+      <h2>Tören Programı</h2>
+      <div class="timeline">
+        <div class="t-item">
+          <div class="t-time">19:30</div>
+          <div class="t-title">Karşılama & Kokteyl</div>
+        </div>
+        <div class="t-item">
+          <div class="t-time">20:15</div>
+          <div class="t-title">Yüzüklerin Takılması</div>
+        </div>
+        <div class="t-item">
+          <div class="t-time">21:00</div>
+          <div class="t-title">Pasta Kesimi & Eğlence</div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <template id="tpl-3">
+    <div class="page-card">
+      <div class="eyebrow">Mekan & Konum</div>
+      <h2>Salon Adı</h2>
+      <p class="sub">Mahalle / Cadde, No: 12<br />Başakşehir / İstanbul</p>
+      <a class="btn" href="https://maps.google.com/?q=Istanbul" target="_blank" rel="noopener">
+        Google Haritalar'da Aç
+      </a>
+    </div>
+  </template>
 
   <script>
     const TARGET_DATE = new Date("2027-06-14T19:30:00+03:00").getTime();
+    const PAGE_COUNT = 4;
 
     const intro = document.getElementById("intro-overlay");
     const envelopeTrigger = document.getElementById("envelope-trigger");
-    const stage = document.getElementById("stage");
-    const book = document.getElementById("book");
+    const viewport = document.getElementById("viewport");
+    const spread = document.getElementById("spread");
+    const slotLeft = document.getElementById("slot-left");
+    const slotRightUnder = document.getElementById("slot-right-under");
+    const slotRightFront = document.getElementById("slot-right-front");
+    const flapWrap = document.getElementById("flap-wrap");
+    const flap = document.getElementById("flap");
+    const flapContent = document.getElementById("flap-content");
+    const flapPaper = document.getElementById("flap-paper");
     const turnCue = document.getElementById("turn-cue");
-    const sheets = [...document.querySelectorAll(".sheet")];
 
     let isOpened = false;
-    let current = 0;
-    let turningTimer = null;
+    let isDesktop = false;
+    let pageW = window.innerWidth;
+    let pageH = window.innerHeight;
+
+    let current = 0;       // 0 .. PAGE_COUNT - 1
+    let turning = null;    // { dir: 'next'|'prev', pageIdx: number, t: 0..1 }
+    let rafId = null;
+
+    /* --- SAYFA İÇERİĞİ OLUŞTURUCU --- */
+    function renderPageInto(container, idx, spineSide = null) {
+      container.innerHTML = "";
+      if (idx < 0 || idx >= PAGE_COUNT) return;
+      const tpl = document.getElementById(`tpl-${idx}`);
+      container.appendChild(tpl.content.cloneNode(true));
+      if (spineSide === "left") {
+        const s = document.createElement("div");
+        s.className = "spine-left";
+        container.appendChild(s);
+      } else if (spineSide === "right") {
+        const s = document.createElement("div");
+        s.className = "spine-right";
+        container.appendChild(s);
+      }
+      tick();
+    }
+
+    /* --- RESPONSIVE ÖLÇÜ & PC ORTALAMA --- */
+    function updateLayout() {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      isDesktop = vw >= 860;
+      document.body.classList.toggle("desktop", isDesktop);
+
+      if (isDesktop) {
+        // PC'de davetiyenin orijinal dikey oranını koruyup iki sayfa tam ortalı sığdırır
+        pageH = Math.min(vh * 0.92, 820);
+        pageW = Math.min(vw * 0.44, pageH * 0.67);
+        pageH = Math.min(pageH, pageW / 0.62);
+      } else {
+        // Mobilde kenardan kenara tam ekran
+        pageW = vw;
+        pageH = vh;
+      }
+
+      document.documentElement.style.setProperty("--page-w", `${pageW}px`);
+      document.documentElement.style.setProperty("--page-h", `${pageH}px`);
+
+      if (turning) {
+        applyCurl(turning.t);
+      } else {
+        applyIdleSpreadPosition();
+      }
+    }
+
+    function applyIdleSpreadPosition() {
+      if (isDesktop) {
+        // İlk sayfadayken tek sayfa tam ortada, sayfa açılınca iki sayfa birlikte tam ortada
+        const shift = current === 0 ? -pageW / 2 : 0;
+        spread.style.transform = `translateX(${shift}px)`;
+      } else {
+        spread.style.transform = "none";
+      }
+    }
+
+    /* --- DURAGAN (IDLE) GÖRÜNÜM --- */
+    function renderIdle() {
+      turning = null;
+      flapWrap.style.display = "none";
+      slotRightFront.style.clipPath = "none";
+      slotRightFront.style.webkitClipPath = "none";
+      slotRightFront.style.visibility = "visible";
+
+      if (isDesktop && current > 0) {
+        slotLeft.classList.remove("empty");
+        renderPageInto(slotLeft, current - 1, "left");
+      } else {
+        slotLeft.classList.add("empty");
+        slotLeft.innerHTML = "";
+      }
+
+      renderPageInto(slotRightFront, current, isDesktop && current > 0 ? "right" : null);
+      slotRightUnder.innerHTML = "";
+
+      applyIdleSpreadPosition();
+      updateCueVisibility();
+    }
+
+    function updateCueVisibility() {
+      const show = isOpened && !turning && current < PAGE_COUNT - 1;
+      turnCue.classList.toggle("visible", show);
+    }
+
+    /* --- GERÇEKÇİ SAĞ ALT KÖŞE KIVRILMA MATEMATİĞİ --- */
+    function clipHalfPlane(poly, nx, ny, k, keepPositive) {
+      const out = [];
+      for (let i = 0; i < poly.length; i++) {
+        const A = poly[i];
+        const B = poly[(i + 1) % poly.length];
+        const dA = A[0] * nx + A[1] * ny - k;
+        const dB = B[0] * nx + B[1] * ny - k;
+        const inA = keepPositive ? dA >= 0 : dA <= 0;
+        const inB = keepPositive ? dB >= 0 : dB <= 0;
+
+        if (inA) out.push(A);
+        if (inA !== inB) {
+          const frac = dA / (dA - dB);
+          out.push([A[0] + frac * (B[0] - A[0]), A[1] + frac * (B[1] - A[1])]);
+        }
+      }
+      return out;
+    }
+
+    function polyToCSS(pts) {
+      if (pts.length < 3) return "polygon(0px 0px, 0px 0px, 0px 0px)";
+      return "polygon(" + pts.map(p => `${p[0].toFixed(2)}px ${p[1].toFixed(2)}px`).join(", ") + ")";
+    }
+
+    function prepareTurn(dir) {
+      if (dir === "next" && current >= PAGE_COUNT - 1) return false;
+      if (dir === "prev" && current <= 0) return false;
+
+      const pageIdx = dir === "next" ? current : current - 1;
+      const underRightIdx = dir === "next" ? current + 1 : current;
+      const underLeftIdx = dir === "next" ? current - 1 : current - 2;
+
+      turning = {
+        dir,
+        pageIdx,
+        t: dir === "next" ? 0 : 1
+      };
+
+      // Sol alt katman (PC'de açılan sayfanın altında duran sayfa)
+      if (isDesktop && underLeftIdx >= 0) {
+        slotLeft.classList.remove("empty");
+        renderPageInto(slotLeft, underLeftIdx, "left");
+      } else {
+        slotLeft.classList.add("empty");
+        slotLeft.innerHTML = "";
+      }
+
+      // Sağ alt katman (kıvrılan sayfanın altından görünen sayfa)
+      renderPageInto(slotRightUnder, underRightIdx, isDesktop ? "right" : null);
+
+      // Kıvrılan sayfanın ön yüzü ve katlanan arka yüzü
+      renderPageInto(slotRightFront, pageIdx, isDesktop && pageIdx > 0 ? "right" : null);
+      renderPageInto(flapContent, pageIdx, "left");
+
+      turnCue.classList.remove("visible");
+      applyCurl(turning.t);
+      return true;
+    }
+
+    function applyCurl(t) {
+      t = Math.max(0, Math.min(1, t));
+      if (!turning) return;
+      turning.t = t;
+
+      // PC'de ilk sayfa açılırken veya kapanırken kitabı akıcı ortala
+      if (isDesktop) {
+        if (turning.pageIdx === 0) {
+          const shift = (-pageW / 2) * (1 - t);
+          spread.style.transform = `translateX(${shift.toFixed(2)}px)`;
+        } else {
+          spread.style.transform = "translateX(0px)";
+        }
+      }
+
+      if (t <= 0.001) {
+        flapWrap.style.display = "none";
+        slotRightFront.style.visibility = "visible";
+        slotRightFront.style.clipPath = "none";
+        slotRightFront.style.webkitClipPath = "none";
+        return;
+      }
+
+      const W = pageW;
+      const H = pageH;
+
+      // Sağ alt köşe (W, H) → sol üste doğru kavisli kalkıp sola (-W, H) yerleşir
+      const px = W * (1 - 2 * t);
+      const lift = Math.min(W, H) * 0.44 * Math.sin(Math.PI * t) * (1 - 0.25 * t);
+      const py = H - lift;
+
+      // Katlama ekseni: (W, H) ile (px, py) orta dikmesi
+      const vx = W - px;
+      const vy = H - py;
+      const len = Math.hypot(vx, vy) || 1;
+      const nx = vx / len;
+      const ny = vy / len;
+      const mx = (W + px) * 0.5;
+      const my = (H + py) * 0.5;
+      const k = mx * nx + my * ny;
+
+      const rect = [[0, 0], [W, 0], [W, H], [0, H]];
+      const flatPoly = clipHalfPlane(rect, nx, ny, k, false);
+      const curlPoly = clipHalfPlane(rect, nx, ny, k, true);
+
+      // Ön yüzün kalan düz kısmı
+      if (t >= 0.999 || flatPoly.length < 3) {
+        slotRightFront.style.visibility = "hidden";
+      } else {
+        slotRightFront.style.visibility = "visible";
+        const flatCSS = polyToCSS(flatPoly);
+        slotRightFront.style.clipPath = flatCSS;
+        slotRightFront.style.webkitClipPath = flatCSS;
+      }
+
+      // Kıvrılan kâğıdın yansıma matrisi
+      const a = 1 - 2 * nx * nx;
+      const b = -2 * nx * ny;
+      const c = -2 * nx * ny;
+      const d = 1 - 2 * ny * ny;
+      const tx = 2 * k * nx;
+      const ty = 2 * k * ny;
+
+      const curlCSS = polyToCSS(curlPoly);
+      flapWrap.style.display = "block";
+      flap.style.clipPath = curlCSS;
+      flap.style.webkitClipPath = curlCSS;
+      flap.style.transform = `matrix(${a.toFixed(5)}, ${b.toFixed(5)}, ${c.toFixed(5)}, ${d.toFixed(5)}, ${tx.toFixed(2)}, ${ty.toFixed(2)})`;
+
+      // Sadece kıvrılan kâğıdın kendi yumuşak gölgesi (sayfayı karartmaz)
+      const arc = Math.sin(Math.PI * t);
+      const shadowAlpha = (arc * 0.22).toFixed(3);
+      flapWrap.style.filter = arc > 0.01
+        ? `drop-shadow(${(-6 * arc).toFixed(1)}px ${(8 * arc).toFixed(1)}px ${(14 * arc).toFixed(1)}px rgba(48, 36, 22, ${shadowAlpha}))`
+        : "none";
+
+      // PC'de kâğıt katlanırken hafif doku, sola düz oturunca sıfır
+      flapPaper.style.setProperty("--paper-tint", (arc * 0.22).toFixed(3));
+    }
+
+    function animateCurlTo(targetT, completeAction) {
+      cancelAnimationFrame(rafId);
+      if (!turning) return;
+
+      const startT = turning.t;
+      const delta = targetT - startT;
+      const duration = Math.max(240, Math.abs(delta) * 680);
+      const startTime = performance.now();
+
+      function frame(now) {
+        const elapsed = Math.min(1, (now - startTime) / duration);
+        // Yumuşak ease-out-cubic
+        const ease = 1 - Math.pow(1 - elapsed, 3);
+        applyCurl(startT + delta * ease);
+
+        if (elapsed < 1) {
+          rafId = requestAnimationFrame(frame);
+        } else {
+          if (completeAction === "next") current = Math.min(PAGE_COUNT - 1, current + 1);
+          if (completeAction === "prev") current = Math.max(0, current - 1);
+          renderIdle();
+        }
+      }
+      rafId = requestAnimationFrame(frame);
+    }
+
+    function goNext() {
+      if (!isOpened || turning || current >= PAGE_COUNT - 1) return;
+      if (prepareTurn("next")) animateCurlTo(1, "next");
+    }
+
+    function goPrev() {
+      if (!isOpened || turning || current <= 0) return;
+      if (prepareTurn("prev")) animateCurlTo(0, "prev");
+    }
 
     /* --- 1. ZARF AÇILIŞ ANİMASYONU --- */
     function openEnvelope() {
@@ -779,17 +991,16 @@
       isOpened = true;
       intro.classList.add("opening");
 
-      setTimeout(() => intro.classList.add("flap-behind"), 460);
-
+      setTimeout(() => intro.classList.add("flap-behind"), 440);
       setTimeout(() => {
         intro.classList.add("fade-out");
-        stage.classList.add("visible");
-        syncBook();
-      }, 1300);
-
+        viewport.classList.add("visible");
+        updateLayout();
+        renderIdle();
+      }, 1250);
       setTimeout(() => {
         intro.style.display = "none";
-      }, 2100);
+      }, 2000);
     }
 
     envelopeTrigger.addEventListener("click", openEnvelope);
@@ -797,79 +1008,23 @@
       if (e.key === "Enter" || e.key === " ") openEnvelope();
     });
 
-    /* --- 2. 3D SAYFA ÇEVİRME YÖNETİCİSİ --- */
-    function syncBook(turningIndex = -1) {
-      const total = sheets.length;
-      sheets.forEach((sheet, i) => {
-        sheet.classList.toggle("flipped", i < current);
-        sheet.classList.toggle("active-page", i === current);
-        sheet.classList.toggle("underneath", i > current);
-
-        if (i === turningIndex) {
-          sheet.style.zIndex = total + 10;
-        } else if (i < current) {
-          sheet.style.zIndex = i + 1;
-        } else {
-          sheet.style.zIndex = total - i;
-        }
-      });
-
-      // Son sayfaya gelince sağ alt ok kaybolur
-      const showCue = isOpened && current < total - 1;
-      turnCue.classList.toggle("visible", showCue);
-    }
-
-    function animateTurn(targetIndex, turningSheetIdx) {
-      clearTimeout(turningTimer);
-      current = Math.max(0, Math.min(sheets.length - 1, targetIndex));
-      const turningSheet = sheets[turningSheetIdx];
-
-      sheets.forEach((s) => s.classList.remove("turning"));
-      if (turningSheet) {
-        void turningSheet.offsetWidth;
-        turningSheet.classList.add("turning");
-      }
-
-      syncBook(turningSheetIdx);
-
-      turningTimer = setTimeout(() => {
-        if (turningSheet) turningSheet.classList.remove("turning");
-        syncBook(-1);
-      }, 920);
-    }
-
-    function goNext() {
-      if (!isOpened || current >= sheets.length - 1) return;
-      animateTurn(current + 1, current);
-    }
-
-    function goPrev() {
-      if (!isOpened || current <= 0) return;
-      animateTurn(current - 1, current - 1);
-    }
-
-    turnCue.addEventListener("click", goNext);
-
-    window.addEventListener("keydown", (e) => {
-      if (!isOpened) return;
-      if (e.key === "ArrowRight" || e.key === "ArrowDown") goNext();
-      if (e.key === "ArrowLeft" || e.key === "ArrowUp") goPrev();
-    });
-
-    /* --- 3. PARMAK / FARE İLE CANLI SAĞA-SOLA ÇEKME --- */
+    /* --- 2. PARMAK / MOUSE İLE NEREDEN ÇEKERSEN ÇEK SAĞ ALTTAN KIVRILMA --- */
     let drag = null;
 
-    book.addEventListener("pointerdown", (e) => {
+    spread.addEventListener("pointerdown", (e) => {
       if (!isOpened) return;
-      if (e.target.closest("a, button")) return;
+      if (e.target.closest("a")) return; // Harita linki tıklanabilsin
+      cancelAnimationFrame(rafId);
+
       drag = {
         startX: e.clientX,
         startY: e.clientY,
         startTime: Date.now(),
-        active: false,
+        fromCue: Boolean(e.target.closest("#turn-cue")),
+        fromLeftSlot: Boolean(e.target.closest("#slot-left")),
+        started: false,
         dir: null,
-        sheetIndex: -1,
-        progress: 0
+        moved: false
       };
     });
 
@@ -877,90 +1032,108 @@
       if (!drag) return;
       const dx = e.clientX - drag.startX;
       const dy = e.clientY - drag.startY;
+      const dist = Math.hypot(dx, dy);
 
-      if (!drag.active) {
-        if (Math.abs(dx) < 8 || Math.abs(dy) > Math.abs(dx) * 1.3) return;
-        if (dx < 0 && current < sheets.length - 1) {
+      if (dist > 6) drag.moved = true;
+
+      if (!drag.started) {
+        if (dist < 8) return;
+
+        // Sola veya sağ alttan sol üste çekme → İleri
+        const isForwardDrag = dx < -4 || (drag.fromCue && (dx < -1 || dy < -4));
+        // Sağa çekme → Geri
+        const isBackwardDrag = dx > 6 && Math.abs(dx) > Math.abs(dy) * 0.7;
+
+        if (isForwardDrag && current < PAGE_COUNT - 1) {
           drag.dir = "next";
-          drag.sheetIndex = current;
-        } else if (dx > 0 && current > 0) {
+          if (prepareTurn("next")) drag.started = true;
+        } else if (isBackwardDrag && current > 0) {
           drag.dir = "prev";
-          drag.sheetIndex = current - 1;
+          if (prepareTurn("prev")) drag.started = true;
         } else {
-          drag = null;
           return;
         }
-        drag.active = true;
-        const s = sheets[drag.sheetIndex];
-        s.classList.add("dragging");
-        s.style.zIndex = sheets.length + 15;
       }
 
-      const w = book.clientWidth * 0.85;
-      const p = Math.max(0, Math.min(1, Math.abs(dx) / w));
-      drag.progress = p;
+      if (!drag.started || !turning) return;
 
-      const s = sheets[drag.sheetIndex];
-      const angle = drag.dir === "next" ? -p * 180 : -180 + p * 180;
-      s.style.transform = `rotateY(${angle}deg)`;
-      s.style.setProperty("--fold", (Math.sin(p * Math.PI) * 0.85).toFixed(2));
-
-      const underIdx = drag.dir === "next" ? current + 1 : current;
-      const underShade = sheets[underIdx]?.querySelector(".under-shade");
-      if (underShade) {
-        underShade.style.transition = "none";
-        underShade.style.opacity = drag.dir === "next" ? (1 - p).toFixed(2) : p.toFixed(2);
+      if (drag.dir === "next") {
+        // Hem yatay sola hem çapraz sol üste çekişe duyarlı
+        const pull = Math.max(-dx, (-dx * 0.78 + Math.max(0, -dy) * 0.55));
+        const t = Math.max(0.01, Math.min(0.99, pull / (pageW * 0.82)));
+        applyCurl(t);
+      } else {
+        const pull = Math.max(0, dx);
+        const t = Math.max(0.01, Math.min(0.99, 1 - pull / (pageW * 0.82)));
+        applyCurl(t);
       }
     });
 
-    function endDrag() {
+    function finishDrag() {
       if (!drag) return;
-      if (drag.active) {
-        const s = sheets[drag.sheetIndex];
-        const underIdx = drag.dir === "next" ? current + 1 : current;
-        const underShade = sheets[underIdx]?.querySelector(".under-shade");
+      const d = drag;
+      drag = null;
 
-        s.classList.remove("dragging");
-        s.style.transform = "";
-        s.style.removeProperty("--fold");
-        if (underShade) {
-          underShade.style.transition = "";
-          underShade.style.opacity = "";
+      // Sürüklemeden tıklama yapıldıysa:
+      if (!d.started) {
+        if (!d.moved) {
+          if (d.fromCue) goNext();
+          else if (isDesktop && d.fromLeftSlot && current > 0) goPrev();
         }
+        return;
+      }
 
-        const dt = Date.now() - drag.startTime;
-        const fastSwipe = dt < 280 && drag.progress > 0.08;
-        const shouldComplete = drag.progress > 0.22 || fastSwipe;
+      if (!turning) return;
+      const dt = Date.now() - d.startTime;
 
-        if (shouldComplete) {
-          const target = drag.dir === "next" ? current + 1 : current - 1;
-          animateTurn(target, drag.sheetIndex);
+      if (d.dir === "next") {
+        const fast = dt < 280 && turning.t > 0.06;
+        if (turning.t > 0.2 || fast) {
+          animateCurlTo(1, "next");
         } else {
-          syncBook(drag.sheetIndex);
-          setTimeout(() => syncBook(-1), 600);
+          animateCurlTo(0, "cancel");
+        }
+      } else {
+        const progress = 1 - turning.t;
+        const fast = dt < 280 && progress > 0.06;
+        if (progress > 0.2 || fast) {
+          animateCurlTo(0, "prev");
+        } else {
+          animateCurlTo(1, "cancel");
         }
       }
-      drag = null;
     }
 
-    window.addEventListener("pointerup", endDrag);
-    window.addEventListener("pointercancel", endDrag);
+    window.addEventListener("pointerup", finishDrag);
+    window.addEventListener("pointercancel", finishDrag);
 
-    /* --- 4. CANLI GERİ SAYIM --- */
+    window.addEventListener("keydown", (e) => {
+      if (!isOpened) return;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") goNext();
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp") goPrev();
+    });
+
+    window.addEventListener("resize", updateLayout);
+
+    /* --- 3. CANLI GERİ SAYIM --- */
     function tick() {
       const diff = Math.max(0, TARGET_DATE - Date.now());
-      const d = Math.floor(diff / 86400000);
-      const h = Math.floor((diff % 86400000) / 3600000);
-      const m = Math.floor((diff % 3600000) / 60000);
-      const s = Math.floor((diff % 60000) / 1000);
-      document.getElementById("d").textContent = String(d).padStart(2, "0");
-      document.getElementById("h").textContent = String(h).padStart(2, "0");
-      document.getElementById("m").textContent = String(m).padStart(2, "0");
-      document.getElementById("s").textContent = String(s).padStart(2, "0");
+      const vals = {
+        d: String(Math.floor(diff / 86400000)).padStart(2, "0"),
+        h: String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0"),
+        m: String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0"),
+        s: String(Math.floor((diff % 60000) / 1000)).padStart(2, "0")
+      };
+      for (const [key, val] of Object.entries(vals)) {
+        document.querySelectorAll(`[data-cd="${key}"]`).forEach(el => {
+          el.textContent = val;
+        });
+      }
     }
+
+    updateLayout();
     tick();
     setInterval(tick, 1000);
-    syncBook();
   </script>
 </body>
 </html>
