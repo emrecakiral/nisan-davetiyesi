@@ -128,4 +128,563 @@
       background:
         radial-gradient(circle at 32% 28%, #dec086 0%, #b18d4e 45%, #7e602e 100%);
       box-shadow:
-        0 14px
+        0 14px 32px rgba(64, 48, 22, 0.28),
+        inset 0 2px 5px rgba(255, 245, 220, 0.55),
+        inset 0 -4px 10px rgba(66, 46, 16, 0.45);
+      display: grid;
+      place-items: center;
+      animation: sealPulse 2.8s ease-in-out infinite;
+      transition: transform 0.25s ease;
+    }
+    .seal-btn::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 242, 212, 0.45);
+      box-shadow: inset 0 1px 4px rgba(56, 39, 14, 0.35);
+    }
+    .seal-btn:hover { transform: scale(1.06); }
+    .seal-btn:active { transform: scale(0.96); }
+
+    @keyframes sealPulse {
+      0%, 100% { box-shadow: 0 14px 32px rgba(64, 48, 22, 0.26), 0 0 0 0 rgba(169, 135, 76, 0.35); }
+      50% { box-shadow: 0 18px 38px rgba(64, 48, 22, 0.32), 0 0 0 14px rgba(169, 135, 76, 0); }
+    }
+
+    /* ANA TAŞIYICI (PC'de ortalı lüks kart, mobilde tam ekran) */
+    .stage {
+      position: relative;
+      z-index: 5;
+      height: 100dvh;
+      width: 100%;
+      display: grid;
+      place-items: center;
+      padding: 0;
+    }
+
+    .card-shell {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      background:
+        /* Eğer görseli repo'ya bg.jpg olarak yüklersen alttaki satırın yorumunu açabilirsin: */
+        /* url("bg.jpg") center/cover no-repeat, */
+        linear-gradient(165deg, #faf6ee 0%, var(--paper) 55%, var(--paper-deep) 100%);
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .stage { padding: 22px; }
+      .card-shell {
+        width: min(470px, 100%);
+        height: min(820px, calc(100dvh - 44px));
+        border-radius: 22px;
+        box-shadow:
+          0 28px 70px rgba(51, 42, 34, 0.18),
+          0 2px 8px rgba(51, 42, 34, 0.08);
+      }
+    }
+
+    /* Görseldeki içe kavisli çift altın çerçeve */
+    .gold-frame {
+      position: absolute;
+      inset: 14px;
+      pointer-events: none;
+      z-index: 6;
+    }
+    .gold-frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Sol kenar botanik & tül süslemesi */
+    .botanical-left {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 78px;
+      pointer-events: none;
+      z-index: 7;
+      opacity: 0.9;
+    }
+    .botanical-left::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 10px;
+      width: 30px;
+      background: linear-gradient(90deg, rgba(255,253,248,0.15), rgba(255,252,244,0.72), rgba(255,253,248,0.1));
+      filter: blur(1px);
+    }
+
+    /* Kaydırmalı slaytlar */
+    main {
+      position: relative;
+      z-index: 8;
+      height: 100%;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+    main::-webkit-scrollbar { display: none; }
+
+    section {
+      min-height: 100%;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 58px 34px 96px 54px;
+    }
+
+    /* Giriş animasyonları */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    section.active .reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    section.active .d1 { transition-delay: 0.1s; }
+    section.active .d2 { transition-delay: 0.25s; }
+    section.active .d3 { transition-delay: 0.4s; }
+    section.active .d4 { transition-delay: 0.55s; }
+
+    .eyebrow {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 14px;
+    }
+
+    .names {
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(2.8rem, 11vw, 3.8rem);
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .amp {
+      display: block;
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 1.5rem;
+      color: var(--gold);
+      margin: 2px 0;
+    }
+
+    h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(1.85rem, 6vw, 2.35rem);
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .divider {
+      width: 110px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 18px auto;
+      position: relative;
+    }
+    .divider::after {
+      content: "✦";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--paper);
+      padding: 0 8px;
+      color: var(--gold);
+      font-size: 0.75rem;
+    }
+
+    .sub {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 320px;
+    }
+
+    .date-pill {
+      margin-top: 22px;
+      padding: 10px 22px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+    }
+
+    /* Geri sayım */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      width: 100%;
+      max-width: 330px;
+      margin-top: 22px;
+    }
+    .cd-box {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 4px;
+      background: rgba(255, 253, 249, 0.72);
+    }
+    .cd-num {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .cd-lbl {
+      font-size: 0.64rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    /* Program Akışı */
+    .timeline {
+      width: 100%;
+      max-width: 300px;
+      margin-top: 18px;
+      text-align: left;
+      border-left: 1px solid var(--line);
+      padding-left: 18px;
+      display: grid;
+      gap: 16px;
+    }
+    .t-item { position: relative; }
+    .t-item::before {
+      content: "";
+      position: absolute;
+      left: -23px;
+      top: 5px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2px solid var(--paper);
+    }
+    .t-time {
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      color: var(--gold-dark);
+      font-weight: 500;
+    }
+    .t-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Butonlar */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 22px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #3f342a, #261f19);
+      color: #faf6ee;
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 10px 24px rgba(51, 42, 34, 0.2);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(51, 42, 34, 0.25); }
+
+    /* Alt Navigasyon */
+    .nav-bar {
+      position: absolute;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(250, 246, 238, 0.9);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 24px rgba(51, 42, 34, 0.1);
+    }
+    .nav-bar button {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.76rem;
+      letter-spacing: 0.04em;
+      transition: all 0.2s ease;
+    }
+    .nav-bar button.primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #fff;
+      border-color: transparent;
+    }
+    .dots {
+      display: flex;
+      gap: 5px;
+      padding: 0 4px;
+    }
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(169, 135, 76, 0.3);
+      transition: all 0.3s ease;
+    }
+    .dot.active {
+      width: 16px;
+      border-radius: 999px;
+      background: var(--gold);
+    }
+  </style>
+</head>
+<body>
+  <div class="paper-grain"></div>
+  <canvas id="particles"></canvas>
+
+  <!-- AÇILIŞ KAPISI -->
+  <div id="gate" aria-hidden="true">
+    <div class="door left"></div>
+    <div class="door right"></div>
+  </div>
+  <div class="seal-wrap">
+    <button class="seal-btn" id="open-btn" type="button" aria-label="Davetiyeyi Aç">
+      <!-- Botanik mühür ikonu -->
+      <svg width="46" height="46" viewBox="0 0 64 64" fill="none" stroke="#f7ebd2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M32 54V12" />
+        <path d="M32 42c-8-1-13-6-14-12 6 0 11 4 14 10" />
+        <path d="M32 34c8-1 13-6 14-12-6 0-11 4-14 10" />
+        <path d="M32 25c-6-1-10-5-11-10 5 0 9 3 11 8" />
+        <path d="M32 20c6-1 10-4 11-9-5 0-9 3-11 7" />
+      </svg>
+    </button>
+    <div class="seal-hint">Daveti Açmak İçin Dokunun</div>
+  </div>
+
+  <!-- ANA KART -->
+  <div class="stage">
+    <div class="card-shell">
+      <!-- İçe Kavisli Altın Çerçeve -->
+      <div class="gold-frame" aria-hidden="true">
+        <svg viewBox="0 0 400 720" preserveAspectRatio="none">
+          <path d="M 32 10 L 180 10 M 220 10 L 368 10 A 22 22 0 0 0 390 32 L 390 688 A 22 22 0 0 0 368 710 L 220 710 M 180 710 L 32 710 A 22 22 0 0 0 10 688 L 10 32 A 22 22 0 0 0 32 10 Z"
+                fill="none" stroke="#a9874c" stroke-width="1.4" opacity="0.85"/>
+          <path d="M 36 16 L 176 16 M 224 16 L 364 16 A 20 20 0 0 0 384 36 L 384 684 A 20 20 0 0 0 364 704 L 224 704 M 176 704 L 36 704 A 20 20 0 0 0 16 684 L 16 36 A 20 20 0 0 0 36 16 Z"
+                fill="none" stroke="#a9874c" stroke-width="0.7" opacity="0.5"/>
+          <!-- Üst ve alt altın çiçek motifi -->
+          <g fill="#a9874c" opacity="0.9">
+            <path d="M200 3 L203 10 L210 13 L203 16 L200 23 L197 16 L190 13 L197 10 Z" />
+            <path d="M200 697 L203 704 L210 707 L203 710 L200 717 L197 710 L190 707 L197 704 Z" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Sol Kenar Cipso / Dal Süslemesi -->
+      <svg class="botanical-left" viewBox="0 0 90 720" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
+        <g stroke="#7b6d55" stroke-width="1.1" fill="none" opacity="0.75">
+          <path d="M18 0 C28 90, 12 180, 26 290 C36 370, 18 480, 24 720" />
+          <path d="M22 80 C44 65, 58 45, 68 25" />
+          <path d="M20 165 C42 155, 56 132, 64 112" />
+          <path d="M24 250 C48 238, 60 218, 66 200" />
+          <path d="M24 470 C46 485, 60 510, 66 530" />
+          <path d="M22 575 C44 590, 58 615, 64 640" />
+        </g>
+        <!-- Küçük beyaz çiçekler (cipso) -->
+        <g fill="#fffdf9" stroke="#d9cfbe" stroke-width="0.6">
+          <circle cx="68" cy="25" r="4.5" /><circle cx="56" cy="48" r="3.5" /><circle cx="42" cy="64" r="3" />
+          <circle cx="64" cy="112" r="4.5" /><circle cx="52" cy="136" r="3.5" /><circle cx="38" cy="154" r="3" />
+          <circle cx="66" cy="200" r="4" /><circle cx="50" cy="224" r="3.5" />
+          <circle cx="66" cy="530" r="4.5" /><circle cx="52" cy="505" r="3.5" />
+          <circle cx="64" cy="640" r="4.5" /><circle cx="48" cy="612" r="3.5" /><circle cx="36" cy="590" r="3" />
+        </g>
+      </svg>
+
+      <!-- SLAYTLAR -->
+      <main id="deck">
+        <section class="active" data-step="0">
+          <div class="eyebrow reveal d1">Nişan Töreni</div>
+          <div class="names reveal d2">
+            Gelin Adı
+            <span class="amp">&</span>
+            Damat Adı
+          </div>
+          <div class="divider reveal d3"></div>
+          <p class="sub reveal d3">
+            Birlikte çıktığımız bu güzel yolda, mutluluğumuzu siz değerli sevdiklerimizle paylaşmaktan onur duyarız.
+          </p>
+          <div class="date-pill reveal d4">14 HAZİRAN 2027 · 19:30</div>
+        </section>
+
+        <section data-step="1">
+          <div class="eyebrow reveal d1">Geri Sayım</div>
+          <h2 class="reveal d2">Büyük Güne Kalan Süre</h2>
+          <div class="divider reveal d2"></div>
+          <p class="sub reveal d3">14 Haziran 2027 Pazartesi, saat 19:30'da sizleri aramızda görmekten mutluluk duyarız.</p>
+          <div class="countdown reveal d4">
+            <div class="cd-box"><div class="cd-num" id="d">00</div><div class="cd-lbl">Gün</div></div>
+            <div class="cd-box"><div class="cd-num" id="h">00</div><div class="cd-lbl">Saat</div></div>
+            <div class="cd-box"><div class="cd-num" id="m">00</div><div class="cd-lbl">Dakika</div></div>
+            <div class="cd-box"><div class="cd-num" id="s">00</div><div class="cd-lbl">Saniye</div></div>
+          </div>
+        </section>
+
+        <section data-step="2">
+          <div class="eyebrow reveal d1">Akış</div>
+          <h2 class="reveal d2">Tören Programı</h2>
+          <div class="divider reveal d2"></div>
+          <div class="timeline reveal d3">
+            <div class="t-item">
+              <div class="t-time">19:30</div>
+              <div class="t-title">Karşılama & Kokteyl</div>
+            </div>
+            <div class="t-item">
+              <div class="t-time">20:15</div>
+              <div class="t-title">Yüzüklerin Takılması</div>
+            </div>
+            <div class="t-item">
+              <div class="t-time">21:00</div>
+              <div class="t-title">Pasta Kesimi & Eğlence</div>
+            </div>
+          </div>
+        </section>
+
+        <section data-step="3">
+          <div class="eyebrow reveal d1">Mekan & Konum</div>
+          <h2 class="reveal d2">Salon Adı</h2>
+          <div class="divider reveal d2"></div>
+          <p class="sub reveal d3">Mahalle / Cadde, No: 12<br />Başakşehir / İstanbul</p>
+          <a class="btn reveal d4" href="https://maps.google.com/?q=Istanbul" target="_blank" rel="noopener">
+            Google Haritalar'da Aç
+          </a>
+        </section>
+      </main>
+
+      <!-- ALT KONTROL ÇUBUĞU -->
+      <div class="nav-bar">
+        <button id="prev-btn" type="button">Geri</button>
+        <div class="dots" id="dots"></div>
+        <button id="next-btn" class="primary" type="button">İlerle</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TARGET_DATE = new Date("2027-06-14T19:30:00+03:00").getTime();
+    const deck = document.getElementById("deck");
+    const sections = [...document.querySelectorAll("section")];
+    const dotsWrap = document.getElementById("dots");
+    let current = 0;
+
+    // Nokta göstergeleri
+    sections.forEach((_, i) => {
+      const dot = document.createElement("span");
+      dot.className = "dot" + (i === 0 ? " active" : "");
+      dotsWrap.appendChild(dot);
+    });
+    const dots = [...document.querySelectorAll(".dot")];
+
+    document.getElementById("open-btn").addEventListener("click", () => {
+      document.getElementById("gate").classList.add("open");
+    });
+
+    function updateActive(idx) {
+      current = Math.max(0, Math.min(sections.length - 1, idx));
+      sections.forEach((s, i) => s.classList.toggle("active", i === current));
+      dots.forEach((d, i) => d.classList.toggle("active", i === current));
+    }
+
+    function goTo(index) {
+      const next = Math.max(0, Math.min(sections.length - 1, index));
+      sections[next].scrollIntoView({ behavior: "smooth" });
+      updateActive(next);
+    }
+
+    document.getElementById("prev-btn").addEventListener("click", () => goTo(current - 1));
+    document.getElementById("next-btn").addEventListener("click", () => goTo(current + 1));
+
+    deck.addEventListener("scroll", () => {
+      const idx = Math.round(deck.scrollTop / deck.clientHeight);
+      if (idx !== current && sections[idx]) updateActive(idx);
+    }, { passive: true });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown" || e.key === "ArrowRight") goTo(current + 1);
+      if (e.key === "ArrowUp" || e.key === "ArrowLeft") goTo(current - 1);
+    });
+
+    // Canlı Geri Sayım
+    function tick() {
+      const diff = Math.max(0, TARGET_DATE - Date.now());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById("d").textContent = String(d).padStart(2, "0");
+      document.getElementById("h").textContent = String(h).padStart(2, "0");
+      document.getElementById("m").textContent = String(m).padStart(2, "0");
+      document.getElementById("s").textContent = String(s).padStart(2, "0");
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    // Hafif altın parçacık animasyonu
+    const canvas = document.getElementById("particles");
+    const ctx = canvas.getContext("2d");
+    let w, h, pts;
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      pts = Array.from({ length: 26 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2 + 0.8,
+        vy: Math.random() * 0.35 + 0.15,
+        vx: (Math.random() - 0.5) * 0.2,
+        a: Math.random() * 0.45 + 0.15
+      }));
+    }
+    resize();
+    window.addEventListener("resize", resize);
+    (function loop() {
+      ctx.clearRect(0, 0, w, h);
+      for (const p of pts) {
+        p.y -= p.vy;
+        p.x += p.vx;
+        if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(186, 152, 92, ${p.a})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>
