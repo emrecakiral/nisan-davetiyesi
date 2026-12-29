@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nişan Davetiyemiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f2eb;
+      --card: #fdfbf7;
+      --ink: #2c2621;
+      --muted: #6f655c;
+      --gold: #a6844c;
+      --line: rgba(166, 132, 76, 0.28);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      overflow: hidden;
+    }
+
+    /* Açılış zarf/kapı perdesi */
+    #gate {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      pointer-events: auto;
+    }
+    .door {
+      background: linear-gradient(160deg, #efe9de, #e3dacb);
+      border-right: 1px solid var(--line);
+      transition: transform 0.9s cubic-bezier(0.7, 0, 0.2, 1);
+    }
+    .door.right { border-right: none; border-left: 1px solid var(--line); }
+    #gate.open .door.left { transform: translateX(-100%); }
+    #gate.open .door.right { transform: translateX(100%); }
+    #gate.open { pointer-events: none; }
+
+    .seal-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 31;
+      display: grid;
+      place-items: center;
+      transition: opacity 0.45s ease;
+    }
+    #gate.open + .seal-wrap { opacity: 0; pointer-events: none; }
+
+    .seal {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      background: radial-gradient(circle at 35% 30%, #c8a66a, #8d6d39);
+      color: #fdfbf7;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      box-shadow: 0 14px 36px rgba(44, 38, 33, 0.22);
+      transition: transform 0.2s ease;
+    }
+    .seal:hover { transform: scale(1.04); }
+
+    /* Kaydırmalı / tuşla ilerleyen akış */
+    main {
+      height: 100dvh;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+    }
+    section {
+      min-height: 100dvh;
+      scroll-snap-align: start;
+      display: grid;
+      place-items: center;
+      padding: 28px 20px 88px;
+    }
+    .panel {
+      width: min(520px, 100%);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 40px 28px;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(44, 38, 33, 0.06);
+    }
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+    h1, h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 600;
+      line-height: 1.12;
+    }
+    h1 { font-size: clamp(2.3rem, 7vw, 3.2rem); }
+    h2 { font-size: clamp(1.8rem, 5vw, 2.3rem); margin-bottom: 12px; }
+    .sub { color: var(--muted); margin-top: 14px; line-height: 1.65; }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .cd-box {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 6px;
+      background: var(--bg);
+    }
+    .cd-num { font-family: "Cormorant Garamond", serif; font-size: 1.9rem; font-weight: 600; }
+    .cd-lbl { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; }
+
+    .btn {
+      display: inline-block;
+      margin-top: 24px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fdfbf7;
+      text-decoration: none;
+      font-size: 0.92rem;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Alt sabit ilerleme çubuğu */
+    .nav-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(253, 251, 247, 0.92);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+    }
+    .nav-bar button {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .nav-bar button.primary {
+      background: var(--gold);
+      color: #fff;
+      border-color: var(--gold);
+    }
+    #step-indicator { font-size: 0.82rem; color: var(--muted); min-width: 44px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div id="gate" aria-hidden="true">
+    <div class="door left"></div>
+    <div class="door right"></div>
+  </div>
+  <div class="seal-wrap">
+    <button class="seal" id="open-btn" type="button">Daveti Aç</button>
+  </div>
+
+  <main id="deck">
+    <section data-step="0">
+      <div class="panel">
+        <div class="eyebrow">Nişan Töreni</div>
+        <h1>Gelin Adı &amp; Damat Adı</h1>
+        <p class="sub">Birlikte çıktığımız bu yolda, mutluluğumuzu sizlerle paylaşmaktan onur duyarız.</p>
+      </div>
+    </section>
+
+    <section data-step="1">
+      <div class="panel">
+        <div class="eyebrow">Tarih &amp; Geri Sayım</div>
+        <h2>14 Haziran 2027 · 19:30</h2>
+        <p class="sub">Törene kalan süre:</p>
+        <div class="countdown">
+          <div class="cd-box"><div class="cd-num" id="d">00</div><div class="cd-lbl">Gün</div></div>
+          <div class="cd-box"><div class="cd-num" id="h">00</div><div class="cd-lbl">Saat</div></div>
+          <div class="cd-box"><div class="cd-num" id="m">00</div><div class="cd-lbl">Dakika</div></div>
+          <div class="cd-box"><div class="cd-num" id="s">00</div><div class="cd-lbl">Saniye</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section data-step="2">
+      <div class="panel">
+        <div class="eyebrow">Mekan &amp; Yol Tarifi</div>
+        <h2>Salon Adı</h2>
+        <p class="sub">Mahalle / Cadde, İlçe / İstanbul</p>
+        <a class="btn" id="maps-link" href="https://maps.google.com/?q=Istanbul" target="_blank" rel="noopener">
+          Google Haritalar'da Aç
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <div class="nav-bar">
+    <button id="prev-btn" type="button">Geri</button>
+    <span id="step-indicator">1 / 3</span>
+    <button id="next-btn" class="primary" type="button">İlerle</button>
+  </div>
+
+  <script>
+    const TARGET_DATE = new Date("2027-06-14T19:30:00+03:00").getTime();
+    const deck = document.getElementById("deck");
+    const sections = [...document.querySelectorAll("section")];
+    const indicator = document.getElementById("step-indicator");
+    let current = 0;
+
+    document.getElementById("open-btn").addEventListener("click", () => {
+      document.getElementById("gate").classList.add("open");
+    });
+
+    function goTo(index) {
+      current = Math.max(0, Math.min(sections.length - 1, index));
+      sections[current].scrollIntoView({ behavior: "smooth" });
+      indicator.textContent = `${current + 1} / ${sections.length}`;
+    }
+
+    document.getElementById("prev-btn").addEventListener("click", () => goTo(current - 1));
+    document.getElementById("next-btn").addEventListener("click", () => goTo(current + 1));
+
+    deck.addEventListener("scroll", () => {
+      const idx = Math.round(deck.scrollTop / deck.clientHeight);
+      if (idx !== current && sections[idx]) {
+        current = idx;
+        indicator.textContent = `${current + 1} / ${sections.length}`;
+      }
+    }, { passive: true });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown" || e.key === "ArrowRight") goTo(current + 1);
+      if (e.key === "ArrowUp" || e.key === "ArrowLeft") goTo(current - 1);
+    });
+
+    function tick() {
+      const diff = Math.max(0, TARGET_DATE - Date.now());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById("d").textContent = String(d).padStart(2, "0");
+      document.getElementById("h").textContent = String(h).padStart(2, "0");
+      document.getElementById("m").textContent = String(m).padStart(2, "0");
+      document.getElementById("s").textContent = String(s).padStart(2, "0");
+    }
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
