@@ -3,19 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Dilara & Emre Nişan Davetiyesi - 31.01.2027 Çizi Düğün&Davet Fevzi Çakmak, Atışalanı Cd. No:78 Teras kat, 34100 Esenler/İstanbul</title>
+  <title>Dilara & Emre Nişan Davetiyesi</title>
+  <meta name="description" content="31 Ocak 2027 Pazar, 13:00 - 16:30 · Çizi Düğün & Davet, Fevzi Çakmak, Atışalanı Cd. No:78 Teras Kat, Esenler/İstanbul" />
+
+  <!-- WhatsApp / Sosyal Medya Önizleme (Open Graph) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:url" content="https://emrecakiral.github.io/nisan-davetiyesi/" />
+  <meta property="og:site_name" content="Dilara & Emre Nişan Davetiyesi" />
+  <meta property="og:title" content="Dilara & Emre Nişan Davetiyesi" />
+  <meta property="og:description" content="31 Ocak 2027 Pazar · 13:00 - 16:30 | Çizi Düğün & Davet - Fevzi Çakmak, Atışalanı Cd. No:78 Teras Kat, Esenler/İstanbul" />
+  <meta property="og:image" content="https://emrecakiral.github.io/nisan-davetiyesi/davetOgImage.jpeg" />
+  <meta property="og:image:secure_url" content="https://emrecakiral.github.io/nisan-davetiyesi/davetOgImage.jpeg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Dilara & Emre Nişan Davetiyesi - 31 Ocak 2027 Pazar, Çizi Düğün & Davet" />
+
+  <!-- Twitter / Telegram Büyük Kart Desteği -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Dilara & Emre Nişan Davetiyesi" />
+  <meta name="twitter:description" content="31 Ocak 2027 Pazar · 13:00 - 16:30 | Çizi Düğün & Davet, Esenler/İstanbul" />
+  <meta name="twitter:image" content="https://emrecakiral.github.io/nisan-davetiyesi/davetOgImage.jpeg" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-outer-1: #f2ece1;
       --bg-outer-2: #ded4c4;
-      --ink: #342a21;
-      --muted: #695c50;
+      --ink: #241c15;
+      --muted: #4b3f35;
       --gold: #a98648;
       --gold-dark: #7a5c28;
-      --line: rgba(169, 134, 72, 0.35);
+      --line: rgba(169, 134, 72, 0.42);
       --env-front: #efe7d9;
       --env-side: #e7ddcc;
       --env-inside: #d9ccb6;
@@ -36,7 +58,7 @@
     }
 
     /* =========================================
-       1. AÇILIŞ SAHNESİ: 3D BALMUMU MÜHÜRLÜ ZARF
+       1. AÇILIŞ SAHNESİ: 3D KALP MÜHÜRLÜ ZARF
        ========================================= */
     #intro-overlay {
       position: fixed;
@@ -46,7 +68,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 28px;
+      gap: 22px;
       padding: 20px;
       background: radial-gradient(circle at 50% 35%, #f5efe5 0%, #dfd5c5 100%);
       transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
@@ -64,16 +86,38 @@
     }
     .intro-title .small {
       font-size: 0.72rem;
-      letter-spacing: 0.32em;
+      font-weight: 600;
+      letter-spacing: 0.3em;
       text-transform: uppercase;
       color: var(--gold-dark);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
     .intro-title .couple {
       font-family: "Great Vibes", cursive;
-      font-size: clamp(2.2rem, 8vw, 2.9rem);
+      font-size: clamp(2.3rem, 8.5vw, 3rem);
       color: var(--ink);
+      line-height: 1.15;
     }
+    .intro-quick-info {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .intro-date {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: 0.03em;
+    }
+    .intro-venue {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
     #intro-overlay.opening .intro-title,
     #intro-overlay.opening .intro-hint {
       opacity: 0;
@@ -134,6 +178,7 @@
     }
     .env-card small {
       font-size: 0.58rem;
+      font-weight: 600;
       letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--gold-dark);
@@ -203,37 +248,43 @@
     #intro-overlay.opening .env-flap { transform: rotateX(180deg); }
     #intro-overlay.flap-behind .env-flap { z-index: 1; }
 
+    /* KALP ŞEKLİNDE ALTIN BALMUMU MÜHÜR */
     .wax-seal {
       position: absolute;
       left: 50%;
-      top: 56%;
+      top: 57%;
       transform: translate(-50%, -50%);
       z-index: 5;
-      width: 74px;
-      height: 74px;
-      border-radius: 50%;
+      width: 86px;
+      height: 80px;
       border: none;
+      background: transparent;
       cursor: pointer;
-      background: radial-gradient(circle at 32% 28%, #ebd097 0%, #b8914d 48%, #7c5c28 100%);
-      color: #fff8ea;
-      font-family: "Cormorant Garamond", serif;
-      font-size: 1.15rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      box-shadow:
-        0 8px 20px rgba(58, 41, 18, 0.34),
-        inset 0 2px 4px rgba(255, 248, 228, 0.65),
-        inset 0 -3px 8px rgba(64, 44, 14, 0.45);
-      animation: sealBreath 2.6s ease-in-out infinite;
+      display: grid;
+      place-items: center;
+      animation: heartBreath 2.6s ease-in-out infinite;
       transition: transform 0.3s ease, opacity 0.3s ease;
     }
-    .wax-seal::before {
-      content: "";
+    .wax-seal svg {
       position: absolute;
-      inset: 6px;
-      border-radius: 50%;
-      border: 1.2px solid rgba(255, 245, 218, 0.55);
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
     }
+    .wax-seal-text {
+      position: relative;
+      z-index: 2;
+      padding-bottom: 10px;
+      color: #fff9ec;
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-shadow: 0 1px 3px rgba(64, 44, 14, 0.55);
+      pointer-events: none;
+    }
+
     #intro-overlay.opening .wax-seal {
       animation: none;
       transform: translate(-50%, -50%) scale(1.25);
@@ -241,14 +292,21 @@
       pointer-events: none;
     }
 
-    @keyframes sealBreath {
-      0%, 100% { box-shadow: 0 8px 20px rgba(58, 41, 18, 0.32), 0 0 0 0 rgba(184, 145, 77, 0.42); }
-      50% { box-shadow: 0 10px 24px rgba(58, 41, 18, 0.38), 0 0 0 12px rgba(184, 145, 77, 0); }
+    @keyframes heartBreath {
+      0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        filter: drop-shadow(0 8px 16px rgba(58, 41, 18, 0.34));
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(1.06);
+        filter: drop-shadow(0 12px 22px rgba(169, 134, 72, 0.48));
+      }
     }
 
     .intro-hint {
-      font-size: 0.72rem;
-      letter-spacing: 0.24em;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--muted);
       transition: opacity 0.4s ease;
@@ -391,7 +449,7 @@
     }
 
     /* =========================================
-       3. SAYFA TASARIMI (SADECE bg.jpeg)
+       3. SAYFA TASARIMI (YÜKSEK OKUNAKLILIK)
        ========================================= */
     .page-card {
       position: relative;
@@ -403,14 +461,14 @@
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding: 12% 9% 12% 23%;
+      padding: 12% 8% 12% 22%;
       overflow: hidden;
     }
 
     .eyebrow {
-      font-size: 0.68rem;
-      font-weight: 500;
-      letter-spacing: 0.26em;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
       color: var(--gold-dark);
       margin-bottom: 12px;
@@ -418,44 +476,76 @@
 
     .names {
       font-family: "Great Vibes", cursive;
-      font-size: clamp(2.4rem, 7vw, 3.35rem);
+      font-size: clamp(2.6rem, 8vw, 3.5rem);
       color: var(--ink);
-      line-height: 1.15;
+      line-height: 1.12;
     }
     .amp {
       display: block;
       font-family: "Cormorant Garamond", serif;
       font-style: italic;
-      font-size: 1.35rem;
-      color: var(--gold);
+      font-size: 1.4rem;
+      color: var(--gold-dark);
       margin: 2px 0;
     }
 
     h2 {
-      font-family: "Cormorant Garamond", serif;
-      font-size: clamp(1.65rem, 4.5vw, 2.15rem);
-      font-weight: 600;
+      font-family: "Montserrat", sans-serif;
+      font-size: clamp(1.3rem, 4.4vw, 1.65rem);
+      font-weight: 700;
       color: var(--ink);
-      margin-bottom: 8px;
+      line-height: 1.3;
+      margin-bottom: 10px;
     }
 
     .sub {
-      font-size: 0.86rem;
-      line-height: 1.72;
+      font-size: 0.94rem;
+      font-weight: 500;
+      line-height: 1.68;
       color: var(--muted);
-      max-width: 265px;
+      max-width: 280px;
       margin-top: 10px;
     }
 
-    .date-pill {
+    .date-box {
       margin-top: 22px;
-      padding: 9px 18px;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      font-family: "Cormorant Garamond", serif;
-      font-size: 1.1rem;
-      letter-spacing: 0.08em;
+      padding: 13px 18px;
+      width: 100%;
+      max-width: 270px;
+      border-top: 1.5px solid var(--line);
+      border-bottom: 1.5px solid var(--line);
+      background: rgba(255, 252, 246, 0.72);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .date-main {
+      font-family: "Montserrat", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
       color: var(--ink);
+    }
+    .date-time {
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--gold-dark);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .date-highlight {
+      margin-top: 6px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(255, 252, 246, 0.78);
+      border: 1px solid var(--line);
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
     }
 
     .countdown {
@@ -463,39 +553,43 @@
       grid-template-columns: repeat(4, 1fr);
       gap: 7px;
       width: 100%;
-      max-width: 275px;
-      margin-top: 22px;
+      max-width: 285px;
+      margin-top: 20px;
     }
     .cd-box {
-      border: 1px solid var(--line);
+      border: 1.5px solid var(--line);
       border-radius: 10px;
-      padding: 11px 4px;
-      background: rgba(255, 252, 246, 0.72);
+      padding: 12px 4px;
+      background: rgba(255, 253, 248, 0.88);
     }
     .cd-num {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 1.6rem;
-      font-weight: 600;
-      line-height: 1;
+      font-family: "Montserrat", sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
     }
     .cd-lbl {
-      font-size: 0.56rem;
-      letter-spacing: 0.08em;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--muted);
-      margin-top: 4px;
+      margin-top: 5px;
     }
 
     .btn {
       display: inline-block;
-      margin-top: 22px;
-      padding: 12px 22px;
+      margin-top: 24px;
+      padding: 14px 24px;
       border-radius: 999px;
       background: linear-gradient(135deg, #3f342a, #241d17);
       color: #faf6ee;
       text-decoration: none;
-      font-size: 0.76rem;
-      letter-spacing: 0.08em;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       box-shadow: 0 10px 22px rgba(51, 42, 34, 0.22);
     }
@@ -537,11 +631,15 @@
 </head>
 <body>
 
-  <!-- 1. AÇILIŞ: 3D ZARF & BALMUMU MÜHÜR -->
+  <!-- 1. AÇILIŞ: 3D ZARF & KALP MÜHÜR -->
   <div id="intro-overlay">
     <div class="intro-title">
       <div class="small">Nişan Davetiyesi</div>
       <div class="couple">Dilara & Emre</div>
+      <div class="intro-quick-info">
+        <div class="intro-date">31 Ocak 2027 Pazar · 13:00 - 16:30</div>
+        <div class="intro-venue">Çizi Düğün & Davet</div>
+      </div>
     </div>
 
     <div class="envelope-scene" id="envelope-trigger" role="button" tabindex="0" aria-label="Davetiyeyi Aç">
@@ -549,18 +647,31 @@
         <div class="env-back"></div>
         <div class="env-card">
           <small>Nişan Töreni</small>
-          <span>Gelin & Damat</span>
+          <span>Dilara & Emre</span>
         </div>
         <div class="env-pocket"></div>
         <div class="env-flap">
           <div class="env-flap-front"></div>
           <div class="env-flap-back"></div>
         </div>
-        <button class="wax-seal" type="button" aria-label="Mührü Aç">D & E</button>
+        <button class="wax-seal" type="button" aria-label="Mührü Aç">
+          <svg viewBox="0 0 100 94" aria-hidden="true">
+            <defs>
+              <radialGradient id="goldWax" cx="35%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#f3dba4" />
+                <stop offset="48%" stop-color="#b8914d" />
+                <stop offset="100%" stop-color="#765623" />
+              </radialGradient>
+            </defs>
+            <path d="M50 88 C45 83 9 57 7 31 C5 14 19 4 34 6 C43 7 48 13 50 18 C52 13 57 7 66 6 C81 4 95 14 93 31 C91 57 55 83 50 88 Z" fill="url(#goldWax)" />
+            <path d="M50 79 C46 75 16 53 15 32 C14 19 23 12 34 13 C42 14 47 19 50 25 C53 19 58 14 66 13 C77 12 86 19 85 32 C84 53 54 75 50 79 Z" fill="none" stroke="rgba(255,247,226,0.58)" stroke-width="1.6" />
+          </svg>
+          <span class="wax-seal-text">D & E</span>
+        </button>
       </div>
     </div>
 
-    <div class="intro-hint">Açmak İçin Mühre Dokunun</div>
+    <div class="intro-hint">Açmak İçin Kalbe Dokunun</div>
   </div>
 
   <!-- 2. DAVETİYE SAHNESİ -->
@@ -586,7 +697,7 @@
     </div>
   </div>
 
-  <!-- SAYFA ŞABLONLARI (İsim, tarih ve mekanı buradan düzenle) -->
+  <!-- SAYFA ŞABLONLARI -->
   <template id="tpl-0">
     <div class="page-card">
       <div class="eyebrow">Nişan Töreni</div>
@@ -598,7 +709,10 @@
       <p class="sub">
         Birlikte çıktığımız bu güzel yolda, mutluluğumuzu siz değerli sevdiklerimizle paylaşmaktan onur duyarız.
       </p>
-      <div class="date-pill">31 OCAK 2027 · 13:00 - 16:30</div>
+      <div class="date-box">
+        <div class="date-main">31 OCAK 2027 PAZAR</div>
+        <div class="date-time">Saat: 13:00 - 16:30</div>
+      </div>
     </div>
   </template>
 
@@ -606,7 +720,11 @@
     <div class="page-card">
       <div class="eyebrow">Geri Sayım</div>
       <h2>Nişan Gününe Kalan Süre</h2>
-      <p class="sub">31 OCAK 2027 Pazar, saat 13:00'da sizleri aramızda görmekten mutluluk duyarız.</p>
+      <div class="date-highlight">
+        31 Ocak 2027 Pazar<br />
+        Saat 13:00 - 16:30
+      </div>
+      <p class="sub">Sizleri aramızda görmekten mutluluk duyarız.</p>
       <div class="countdown">
         <div class="cd-box"><div class="cd-num" data-cd="d">00</div><div class="cd-lbl">Gün</div></div>
         <div class="cd-box"><div class="cd-num" data-cd="h">00</div><div class="cd-lbl">Saat</div></div>
@@ -616,10 +734,10 @@
     </div>
   </template>
 
- <template id="tpl-2">
+  <template id="tpl-2">
     <div class="page-card">
-      <div class="eyebrow">Mekan &amp; Konum</div>
-      <h2>Çizi Düğün &amp; Davet</h2>
+      <div class="eyebrow">Mekan & Konum</div>
+      <h2>Çizi Düğün & Davet</h2>
       <p class="sub">
         Fevzi Çakmak, Atışalanı Cd. No:78<br />
         Teras Kat, 34100 Esenler / İstanbul
@@ -631,7 +749,7 @@
   </template>
 
   <script>
-    const TARGET_DATE = new Date("2027-06-14T19:30:00+03:00").getTime();
+    const TARGET_DATE = new Date("2027-01-31T13:00:00+03:00").getTime();
     const PAGE_COUNT = 3;
 
     const intro = document.getElementById("intro-overlay");
