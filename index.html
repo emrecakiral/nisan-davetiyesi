@@ -81,6 +81,30 @@
       pointer-events: none;
     }
 
+    .venue-note {
+      margin-top: 26px; /* Butonla arasındaki üst boşluk artırıldı */
+      padding: 12px 15px;
+      width: 100%;
+      max-width: 285px;
+      border-radius: 10px;
+      background: rgba(255, 252, 246, 0.85);
+      border: 1px solid var(--line);
+      font-size: 0.82rem;
+      font-weight: 500;
+      line-height: 1.55;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .venue-note .parking {
+      display: block;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line); /* Üstteki tarif ile otoparkı ayırır */
+      font-weight: 700;
+      color: var(--gold-dark);
+    }
+
     .intro-title {
       text-align: center;
       transition: opacity 0.45s ease, transform 0.45s ease;
@@ -747,7 +771,7 @@
         Google Haritalar'da Aç
       </a>
       <div class="venue-note">
-        <span>Pasajdan içeri girip asansörden en üst kata çıkın ve merdivenden bir kat daha çıkın.</span>
+        <span>Pasajdan içeri girip asansörden en üst kata çıkın. Sonrasında merdivenden bir kat daha çıkın.</span>
         <span class="parking">Konumun karşısında açık otopark vardır.</span>
       </div>
     </div>
